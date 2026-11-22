@@ -1,0 +1,25 @@
+# Hugo build output
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+# Cloudflare / Wrangler (CMS auth worker secrets live here locally)
+.wrangler/
+.dev.vars
+
+# Secrets
+.env
+.env.*
+
+# Node (if ever used for tooling)
+node_modules/
+
+# Original Statamic source/backup dumps (reference only, never commit)
+/_import/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

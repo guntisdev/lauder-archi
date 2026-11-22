@@ -1,0 +1,85 @@
+# lauder.archi
+
+Website of Lauder Architects. It is being moved from Statamic (PHP) to a static Hugo site on Cloudflare Pages, with a Git-backed web CMS for posting new projects.
+
+## Current state (as of 2026-11-22)
+
+| | |
+|---|---|
+| Software | Statamic (Laravel, flat-file CMS); admin panel at `/cp` |
+| DNS | Already on Cloudflare (`watson`/`raquel.ns.cloudflare.com`) |
+| Origin server | Unknown. Access details to come from the owner |
+| Email | Google Workspace (MX `aspmx.l.google.com`) |
+| Email DNS | **No SPF, DKIM or DMARC records**, so mail may land in spam |
+| Redirect bug | `http://lauder.archi` → `https://new.lauder.archi/` → `https://lauder.archi/` (stray `new.` hop) |
+
+### Content
+- Home (animated logo: `paper-full.min.js`, `home-logo.js`, `lauder.js`)
+- Projects list plus about 10 project pages (`/family-house-km`, `/interior-b33a`, `/office-building-in-saliena`, `/pavaru-maja-ligatne`, `/reconstruction-and-interior-design-of-corporate-solution-office`, `/satekles-biznesa-centrs`, `/school-in-sillamae-estonia`, `/workland-verde-co-working-space`, …)
+- About, Map
+- Social links: Facebook, Instagram, LinkedIn
+
+## Goals
+- No PHP and no server
+- €0 per month for hosting (Google Workspace for email stays)
+- **Keep the design exactly as it is now**
+- Keep the existing URLs
+- The owner can publish a few posts or projects a year **from the browser**, without touching git
+
+## Stack
+- [Hugo](https://gohugo.io) static site generator
+- GitHub repo, owned by the owner (an organisation or the owner's account), with maintainers as collaborators
+- Cloudflare Pages, which builds automatically on every push to `main`
+- **Git-backed CMS** at `/admin`: [Sveltia CMS](https://github.com/sveltia/sveltia-cms) (preferred) or Pages CMS
+  - The admin UI is a static JS page with no server or database
+  - The owner logs in with GitHub; a small Cloudflare Worker handles the OAuth login
+  - Publishing commits Markdown and images to the repo, then Cloudflare rebuilds the site
+  - Optional: put `/admin` behind Cloudflare Access (free) to add an email one-time code
+
+## Plan
+
+### Phase 0: Access
+- [ ] Get access to the Statamic server or repo (owner is sending details)
+- [ ] Confirm who owns the Cloudflare account; use it for both sites
+- [ ] Back up the current site and export the DNS zone
+
+### Phase 1: Capture
+- [ ] Copy Statamic's `content/`, `resources/blueprints/`, `resources/views/`, `public/assets/` (original images) and `public/js|css` into `_import/` (gitignored)
+- [ ] Fallback if no access: `wget --mirror` the public site
+
+### Phase 2: Rebuild in Hugo
+- [ ] `hugo new site .` and port the Statamic Antlers/Blade templates to Hugo templates, keeping the same HTML and CSS
+- [ ] Convert the Statamic collections to Hugo content (`content/projects/<slug>/index.md` + images as page bundles)
+- [ ] Keep root-level project URLs (`/family-house-km`) via `permalinks` or `url` front matter
+- [ ] Keep the homepage logo animation JS as-is
+- [ ] Use Hugo image processing for responsive sizes (`srcset`, WebP)
+- [ ] Compare side by side with the live site
+
+### Phase 3: GitHub + Cloudflare Pages
+- [ ] Create the GitHub repo and push
+- [ ] Create a Cloudflare Pages project (Hugo preset, pin `HUGO_VERSION`)
+- [ ] Review the site at `*.pages.dev`
+
+### Phase 4: CMS
+- [ ] Add `static/admin/index.html` + `config.yml` for Sveltia CMS, with collections for projects and posts matching the front matter
+- [ ] Deploy the OAuth Worker (`sveltia-cms-auth`) and register a GitHub OAuth app
+- [ ] Owner onboarding (about 15 minutes): create a GitHub account, add a passkey or authenticator for two-factor login, accept the repo invite, publish a test post
+- [ ] Write a one-page "how to add a project" guide for the owner
+- [ ] Optional: Cloudflare Access policy on `/admin*`
+
+### Phase 5: Go live
+- [ ] Attach `lauder.archi` (and `www`) to the Pages project
+- [ ] Remove the `new.lauder.archi` redirect hop and old origin records
+- [ ] Turn on "Always Use HTTPS"; choose one canonical host
+
+### Phase 6: Email DNS
+- [ ] SPF: `v=spf1 include:_spf.google.com ~all`
+- [ ] DKIM: generate in the Google Admin console and add the TXT record
+- [ ] DMARC: start with `v=DMARC1; p=none; rua=mailto:…`, tighten later
+- [ ] Decommission the old Statamic hosting
+
+## Local development
+```sh
+hugo server     # http://localhost:1313
+hugo --minify   # build into ./public
+```
