@@ -29,7 +29,7 @@ Website of Lauder Architects. It is being moved from Statamic (PHP) to a static 
 ## Stack
 - [Hugo](https://gohugo.io) static site generator
 - GitHub repo, owned by the owner (an organisation or the owner's account), with maintainers as collaborators
-- Cloudflare Pages, which builds automatically on every push to `main`
+- Cloudflare Workers (static assets, `wrangler.jsonc`), which builds automatically on every push to `main`
 - **Git-backed CMS** at `/admin`: [Sveltia CMS](https://github.com/sveltia/sveltia-cms) (preferred) or Pages CMS
   - The admin UI is a static JS page with no server or database
   - The owner logs in with GitHub; a small Cloudflare Worker handles the OAuth login
@@ -60,8 +60,8 @@ Website of Lauder Architects. It is being moved from Statamic (PHP) to a static 
 
 ### Phase 3: GitHub + Cloudflare Pages
 - [ ] Create the GitHub repo and push
-- [ ] Create a Cloudflare Pages project (Hugo preset, pin `HUGO_VERSION`)
-- [ ] Review the site at `*.pages.dev`
+- [ ] Create the Cloudflare Worker with Git builds (build `hugo --gc --minify`, deploy `npx wrangler deploy`, pin `HUGO_VERSION`)
+- [ ] Review the site at `lauder-archi.<account>.workers.dev`
 
 ### Phase 4: CMS
 - [ ] Add `static/admin/index.html` + `config.yml` for Sveltia CMS, with collections for projects and posts matching the front matter
@@ -71,7 +71,8 @@ Website of Lauder Architects. It is being moved from Statamic (PHP) to a static 
 - [ ] Optional: Cloudflare Access policy on `/admin*`
 
 ### Phase 5: Go live
-- [ ] Attach `lauder.archi` (and `www`) to the Pages project
+- [ ] Remove the temporary `X-Robots-Tag: noindex` rule from `static/_headers`
+- [ ] Attach `lauder.archi` (and `www`) to the Worker (Settings → Domains & Routes)
 - [ ] Remove the `new.lauder.archi` redirect hop and old origin records
 - [ ] Turn on "Always Use HTTPS"; choose one canonical host
 

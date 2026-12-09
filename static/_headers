@@ -1,0 +1,4 @@
+# TEMPORARY while the site is only on workers.dev:
+# keep it out of search results. Remove before attaching lauder.archi.
+/*
+  X-Robots-Tag: noindex
