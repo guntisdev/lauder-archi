@@ -44,8 +44,11 @@ Website of Lauder Architects. It is being moved from Statamic (PHP) to a static 
 - [ ] Back up the current site and export the DNS zone
 
 ### Phase 1: Capture
-- [ ] Copy Statamic's `content/`, `resources/blueprints/`, `resources/views/`, `public/assets/` (original images) and `public/js|css` into `_import/` (gitignored)
-- [ ] Fallback if no access: `wget --mirror` the public site
+- [x] Public site mirrored into `../scrape/lauder.archi/lauder.archi/`: 80 pages (home, about, map, projects list, 2 category pages, 75 projects), CSS, JS, icons
+- [x] Images: **web versions only** (owner's decision: full-resolution originals are not needed). 1,143 JPEGs in `../scrape/lauder.archi/web/assets/main/`, all converted to sRGB, about 1920px long edge (1440–1600 for very detailed shots), 200–300 KB each (average 272 KB, a few up to 316 KB), 307 MB total. The 12 PNG renders became JPEG (`png-renamed.txt`). Originals deleted.
+- [x] 34 byte-identical duplicate images exist (CMS re-uploads with a `-<timestamp>` suffix). Dedupe while building the Hugo page bundles.
+- [ ] Optional, once access arrives: copy Statamic `content/` (structured fields such as category and year) into `_import/` (gitignored)
+- **Rule for future uploads (CMS):** cap images at about 1920px and about 300 KB, sRGB
 
 ### Phase 2: Rebuild in Hugo
 - [ ] `hugo new site .` and port the Statamic Antlers/Blade templates to Hugo templates, keeping the same HTML and CSS
