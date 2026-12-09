@@ -1,0 +1,25 @@
+<footer>
+	<div>
+		<div class="contact-data" data-regular>
+			<p>Get in touch at <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> or <a href="tel:{{ site.Params.phone }}">{{ site.Params.phoneDisplay }}</a></p>
+		</div>
+
+		<div class="contact-data" data-mobile>
+			<p>Get in touch at<br />
+<a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a><br />
+<a href="tel:{{ site.Params.phone }}">{{ site.Params.phoneDisplay }}</a></p>
+		</div>
+
+		<div class="soc-nav">
+			{{- range site.Params.social }}
+					<a href="{{ .url }}" target="_blank">
+						<img src="{{ .icon }}" />
+					</a>
+			{{- end }}
+		</div>
+	</div>
+
+	<div class="cr">
+		<div>© {{ now.Year }} {{ site.Params.company }}. All rights reserved.</div>
+	</div>
+</footer>

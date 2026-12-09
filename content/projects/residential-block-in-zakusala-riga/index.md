@@ -1,0 +1,47 @@
+---
+title: "Residential Block in Zaķusala, Riga"
+weight: 17
+categories:
+  - "architecture"
+hero: "images/skats444.jpg"
+colors:
+  average: "#7B746A"
+  dominant: "#6F863E"
+  contrast: "#665039"
+map:
+  coordinates: "56.93042, 24.12408"
+  images:
+    - src: "images/kp3.jpg"
+      color: "#94906D"
+    - src: "images/kanaala-pretskats-1719427520.jpg"
+      color: "#92928A"
+    - src: "images/skats444.jpg"
+      color: "#7B746A"
+images:
+  - src: "images/kp3.jpg"
+    color: "#94906D"
+  - src: "images/kanaala-pretskats-1719427520.jpg"
+    color: "#92928A"
+  - src: "images/skats444.jpg"
+    color: "#7B746A"
+  - src: "images/kn2.jpg"
+    color: "#847E68"
+  - src: "images/nodaugavas_2.jpg"
+    color: "#6B674C"
+  - src: "images/skats7.jpg"
+    color: "#929084"
+  - src: "images/sk33.jpg"
+    color: "#8C8978"
+  - src: "images/kn3.jpg"
+    color: "#8D8A7B"
+  - src: "images/skats4.jpg"
+    color: "#ACA696"
+  - src: "images/nodaugavas-1719427529.jpg"
+    color: "#676773"
+  - src: "images/skats8.jpg"
+    color: "#8D8578"
+  - src: "images/skats9.jpg"
+    color: "#A6A69E"
+  - src: "images/pagalms-1_2.jpg"
+    color: "#A39781"
+---

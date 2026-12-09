@@ -1,0 +1,2 @@
+{{- /* Old site URLs have no trailing slash (/family-house-km); wrangler serves them that way */ -}}
+{{- return (strings.TrimSuffix "/" . | default "/") -}}

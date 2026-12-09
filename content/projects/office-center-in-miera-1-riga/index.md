@@ -1,0 +1,50 @@
+---
+title: "Office Building in Miera 1, Riga"
+weight: 21
+categories:
+  - "architecture"
+hero: "images/lauderarchitects_m1_00-1792098441.jpg"
+colors:
+  average: "#516A88"
+  dominant: "#4785DC"
+  contrast: "#8FC3FD"
+fields:
+  - label: "Location:"
+    value: "Latvia, Riga, Miera 1"
+  - label: "Competition:"
+    value: "2016"
+  - label: "Year:"
+    value: "2017- in process"
+  - label: "Competition Team:"
+    value: "Rita Laudere, Kārlis Lauders, Harijs Vucens, Betija Balode, Inese Gusta"
+  - label: "Project Development Team:"
+    value: "Kārlis Lauders, Rita Laudere, Raimonds Riekstiņš, Valdis Linde, Alvis Petrovskis, Harijs Vucens, Anna Līva Traumane, Daila Sloka"
+map:
+  coordinates: "56.960177, 24.128967"
+  images:
+    - src: "images/lauderarchitects_m1.jpg"
+      color: "#5575A8"
+    - src: "images/lauderarchitects_m1_01.jpg"
+      color: "#A0A1A5"
+    - src: "images/lauderarchitects_m1_02.jpg"
+      color: "#7C7C7E"
+images:
+  - src: "images/lauderarchitects_m1.jpg"
+    color: "#5575A8"
+  - src: "images/lauderarchitects_m1_01.jpg"
+    color: "#A0A1A5"
+  - src: "images/lauderarchitects_m1_02.jpg"
+    color: "#7C7C7E"
+  - src: "images/lauderarchitects_m1_03.jpg"
+    color: "#76716B"
+  - src: "images/lauderarchitects_m1_04.jpg"
+    color: "#686657"
+  - src: "images/lauderarchitects_m1_05.jpg"
+    color: "#6A6967"
+  - src: "images/lauderarchitects_m1_06-1792145339.jpg"
+    color: "#8F8E8C"
+  - src: "images/lauderarchitects_m1_07.jpg"
+    color: "#767571"
+  - src: "images/lauderarchitects_m1_08.jpg"
+    color: "#6F6C65"
+---

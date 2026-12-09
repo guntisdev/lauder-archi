@@ -1,0 +1,53 @@
+{{ define "main" }}
+<div class="about-wrapper">
+
+	<div class="about-header">
+		<div class="about-text-wrapper">
+			<div class="about-text">
+				{{ .Content }}
+			</div>
+		</div>
+
+		<div class="team-block-wrapper">
+		<div class="team-block">
+			{{- range .Params.team }}
+			<div class="team-block__member">
+				<div class="team-block__member-data">
+					<h3>{{ .name }}</h3>
+					<h4>{{ .role }}</h4>
+					<div class="links">
+						{{- with .email }}
+						<a href="mailto:{{ . }}">{{ . }}</a>
+						{{- end }}
+						{{- with .phone }}
+						<a href="tel:{{ . }}">{{ . }}</a>
+						{{- end }}
+					</div>
+				</div>
+			</div>
+			{{- end }}
+		</div>
+		</div>
+	</div>
+
+<div class="awards-blocks-wrapper">
+<div class="awards-blocks">
+  {{- range slice (dict "title" "Honours" "years" .Params.honours) (dict "title" "Competitions" "years" .Params.competitions) }}
+  <div class="awards-block">
+    <h2>{{ .title }}</h2>
+    {{- range .years }}
+    <div class="awards-block__year">
+      <span>{{ .year }}</span>
+      <ul>
+        {{- range .items }}
+          <li>{{ . }}</li>
+        {{- end }}
+      </ul>
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+</div>
+</div>
+</div>
+{{ end }}

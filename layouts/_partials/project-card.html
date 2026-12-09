@@ -1,0 +1,19 @@
+{{- $p := . -}}
+{{- $c := $p.Params.colors | default dict -}}
+{{- $style := printf "--colorAverage: %s; --colorDominant: %s; --colorContrast: %s" ($c.average | default "#8e8b84") ($c.dominant | default "#8e8b84") ($c.contrast | default "#f7f4ec") -}}
+{{- $hero := "" -}}
+{{- with $p.Params.hero }}{{ $hero = $p.Resources.Get . }}{{ end -}}
+{{- if and (not $hero) $p.Params.images }}{{ $hero = $p.Resources.Get (index $p.Params.images 0).src }}{{ end -}}
+    <a href="{{ partial "link.html" $p.RelPermalink }}" class="project-preview" style="{{ $style | safeCSS }}">
+  <div class="hero-image">
+      <div class="image-cont lazycont" style="padding-top: 50%">
+        {{- with $hero }}
+        <img data-src="{{ (.Fill "1000x500 Center").RelPermalink }}" class="lazyload"/>
+        {{- end }}
+      </div>
+  </div>
+  <div class="data">
+    <h1>{{ $p.Params.card_title | default $p.Title }}</h1>
+    <div class="location">{{ $p.Params.location }}</div>
+  </div>
+</a>

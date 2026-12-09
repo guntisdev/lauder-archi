@@ -1,0 +1,46 @@
+---
+title: "House SO5"
+weight: 53
+categories:
+  - "architecture"
+hero: "images/LauderArchitecs_SO5.jpg"
+colors:
+  average: "#5F6364"
+  dominant: "#5B6239"
+  contrast: "#ABBFE0"
+fields:
+  - label: "Location:"
+    value: "Latvia"
+  - label: "Year:"
+    value: "2017 - building in process"
+  - label: "Project Team:"
+    value: "Rita Laudere, Valdis Linde, Harijs Vucens, Kārlis Lauders, Raimonds Riekstiņš"
+  - label: "3D graphics:"
+    value: "Harijs Vucens, Viesturs Dille"
+images:
+  - src: "images/LauderArchitecs_SO5_01.jpg"
+    color: "#8D958A"
+  - src: "images/LauderArchitecs_SO5_02.jpg"
+    color: "#757D72"
+  - src: "images/LauderArchitecs_SO5_03.jpg"
+    color: "#616660"
+  - src: "images/LauderArchitecs_SO5_04.jpg"
+    color: "#6A6C61"
+  - src: "images/LauderArchitecs_SO5_05.jpg"
+    color: "#858E7D"
+  - src: "images/LauderArchitecs_SO5_06.jpg"
+    color: "#7E8679"
+  - src: "images/LauderArchitecs_SO5_07.jpg"
+    color: "#7C867D"
+  - src: "images/LauderArchitecs_SO5_08.jpg"
+    color: "#91948B"
+  - src: "images/LauderArchitecs_SO5_09.jpg"
+    color: "#7F867F"
+  - src: "images/LauderArchitecs_SO5_10.jpg"
+    color: "#7A8080"
+  - src: "images/LauderArchitecs_SO5_11.jpg"
+    color: "#92979B"
+  - src: "images/LauderArchitecs_SO5_12-1525337263.jpg"
+    color: "#F7F7F7"
+---
+<p>The specifics of the intricate corner of the plot of land and the nature of the surrounding area are the basis of the concept of a residential building. Different functions of the building are arranged in different volumes, thus not only disrupting the large size of the building but also creating partially and completely private spaces for family everyday life. Indoor space can serve as a whole entity to include outdoors, expanding the variety of home use scenarios. An integral part of the house is an adjacent sauna - the two buildings together form the main courtyard, where it is possible to host both private and social events. Dark and simple materialistic value gives definition to the single-storey volume while defining them as inconspicuous players in the existing landscape.</p>

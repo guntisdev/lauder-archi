@@ -51,12 +51,13 @@ Website of Lauder Architects. It is being moved from Statamic (PHP) to a static 
 - **Rule for future uploads (CMS):** cap images at about 1920px and about 300 KB, sRGB
 
 ### Phase 2: Rebuild in Hugo
-- [ ] `hugo new site .` and port the Statamic Antlers/Blade templates to Hugo templates, keeping the same HTML and CSS
-- [ ] Convert the Statamic collections to Hugo content (`content/projects/<slug>/index.md` + images as page bundles)
-- [ ] Keep root-level project URLs (`/family-house-km`) via `permalinks` or `url` front matter
-- [ ] Keep the homepage logo animation JS as-is
-- [ ] Use Hugo image processing for responsive sizes (`srcset`, WebP)
-- [ ] Compare side by side with the live site
+- [x] Port the templates to Hugo, keeping the same HTML, CSS and JS (`layouts/`, `static/`)
+- [x] Convert the projects to Hugo content (`content/projects/<slug>/index.md` + `images/`), generated from the scrape by `../scrape/lauder.archi/import_to_hugo.py` (one-off: it overwrites `content/projects/`)
+- [x] Keep root-level project URLs (`/family-house-km`): permalinks plus `html_handling: drop-trailing-slash` in `wrangler.jsonc`
+- [x] Keep the homepage logo animation JS as-is
+- [x] Hugo image processing for thumbnails (800px gallery, 1000×500 cards, map popups); the lightbox shows the ~1920px web original
+- [x] Compare with the live site: the visible text of all 80 pages matches
+- [ ] **Map:** the Google Maps key only works on lauder.archi. Add the `workers.dev` host (and `localhost` for testing) to the key's allowed websites in Google Cloud Console, or create a new key, and update `googleMapsKey` in `hugo.toml`
 
 ### Phase 3: GitHub + Cloudflare Pages
 - [ ] Create the GitHub repo and push

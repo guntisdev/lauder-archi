@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ partial "categories-nav.html" . }}
+<section class="project-grid">
+  {{- range .Pages.ByWeight }}
+  {{ partial "project-card.html" . }}
+  {{- end }}
+</section>
+{{ end }}

@@ -1,15 +1,30 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.Title }}</title>
-  <style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}</style>
-</head>
-<body>
-  <main>
-    <h1>{{ site.Title }}</h1>
-    <p>New site in progress.</p>
-  </main>
-</body>
-</html>
+{{ define "header" }}
+	<header class="home-header">
+    <canvas id="home-logo" resize="resize" class="home-logo"></canvas>
+    <nav>
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}">
+        {{ upper .Name }}
+      </a>
+      {{- end }}
+    </nav>
+</header>
+<script src="/js/paper-full.min.js"></script>
+<script src="/js/home-logo.js" type="text/paperscript" canvas="home-logo"></script>
+{{ end }}
+
+{{ define "main" }}
+<section class="project-grid">
+  {{- range .Params.featured }}
+    {{- with site.GetPage (printf "/projects/%s" .) }}
+      {{ partial "project-card.html" . }}
+    {{- else }}
+      {{- warnf "home: featured project %q not found" . }}
+    {{- end }}
+  {{- end }}
+</section>
+
+<div class="view-all">
+<a href="/projects" class="view-all">view all projects</a>
+</div>
+{{ end }}

@@ -1,0 +1,48 @@
+{{ define "header" }}
+	<div class="map-layout">
+{{ partial "header.html" . }}
+{{ end }}
+
+{{ define "main" }}
+{{ partial "map-popup.html" . }}{{/* its last </div> closes .map-layout */}}
+{{ end }}
+
+{{ define "scripts" }}
+{{- $markers := slice }}
+{{- range (where (site.GetPage "/projects").Pages "Params.map.coordinates" "!=" nil).ByWeight }}
+  {{- $p := . }}
+  {{- $c := .Params.colors | default dict }}
+  {{- $markerImage := "" }}{{ $image := "" }}
+  {{- with .Params.hero }}{{ with $p.Resources.Get . }}
+    {{- $markerImage = (.Fill "40x40 Center q50").RelPermalink }}
+    {{- $image = (.Fill "400x250 Center").RelPermalink }}
+  {{- end }}{{ end }}
+  {{- $imgs := slice }}
+  {{- range .Params.map.images }}
+    {{- $col := .color }}
+    {{- with $p.Resources.Get .src }}
+      {{- $imgs = $imgs | append (dict "url" (.Fill "400x250 Center").RelPermalink "colorAverage" $col) }}
+    {{- end }}
+  {{- end }}
+  {{- $markers = $markers | append (dict
+      "title" (.Params.card_title | default .Title)
+      "coordinates" .Params.map.coordinates
+      "location" (.Params.location | default "")
+      "url" (partial "link.html" .RelPermalink)
+      "markerImage" $markerImage
+      "image" $image
+      "images" $imgs
+      "colorAverage" ($c.average | default "")
+      "colorDominant" ($c.dominant | default "")
+      "colorContrast" ($c.contrast | default "")
+      "collisionBehavior" "REQUIRED") }}
+{{- end }}
+<script src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js"></script>
+<script>
+    let markerData = {{ $markers }};
+</script>
+<script src="/js/map.js"></script>
+<script async
+    src="https://maps.googleapis.com/maps/api/js?libraries=marker&v=beta&key={{ site.Params.googleMapsKey }}&loading=async&callback=initMap">
+</script>
+{{ end }}

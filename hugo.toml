@@ -1,4 +1,55 @@
-baseURL = '/'
+baseURL = 'https://lauder.archi/'
 locale = 'en'
 title = 'Lauder Architects'
-disableKinds = ['taxonomy', 'term']
+# 'taxonomy' = the /projects/categories/ overview page, which the old site did not have
+disableKinds = ['taxonomy', 'rss']
+
+[taxonomies]
+  category = 'categories'
+
+[permalinks.page]
+  projects = '/:contentbasename/'
+[permalinks.term]
+  categories = '/projects/categories/:slug/'
+
+[markup.goldmark.renderer]
+  unsafe = true   # project descriptions are HTML from the old site
+
+[imaging.jpeg]
+  quality = 80
+
+[params]
+  email = 'karlis@lauder.archi'
+  phone = '+37126476721'
+  phoneDisplay = '+371 2 6476721'
+  company = 'SIA "Lauder Architects"'
+  ogImage = '/img/lauder.jpg'
+  # Google Maps key from the old site; it may be limited to the lauder.archi domain
+  googleMapsKey = 'AIzaSyCy1GUw9GFJPUPsrRiBglUIK-RcRw-gHDM'
+
+  [[params.social]]
+    url = 'https://www.facebook.com/lauder.archi/'
+    icon = '/assets/main/icon-fb.svg'
+  [[params.social]]
+    url = 'https://www.instagram.com/lauder.archi/'
+    icon = '/assets/main/icon-ig.svg'
+  [[params.social]]
+    url = 'https://www.linkedin.com/company/lauder-architects'
+    icon = '/assets/main/icon-in.svg'
+
+[menus]
+  [[menus.main]]
+    name = 'projects'
+    url = '/projects'
+    weight = 1
+  [[menus.main]]
+    name = 'map'
+    url = '/map'
+    weight = 2
+  [[menus.main]]
+    name = 'about'
+    url = '/about'
+    weight = 3
+
+[imaging]
+  resampleFilter = 'Lanczos'

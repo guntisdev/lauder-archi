@@ -1,0 +1,53 @@
+---
+title: "Workland Galleria Riga Co-Working Space"
+location: "Dzirnavu iela 67, Rīga"
+weight: 9
+categories:
+  - "interior"
+hero: "images/2_a-copy-1720517290.jpg"
+colors:
+  average: "#827064"
+  dominant: "#C5BD6A"
+  contrast: "#5E222A"
+fields:
+  - label: "Year:"
+    value: "2024"
+  - label: "Area:"
+    value: "3200 m2"
+  - label: "Project Team:"
+    value: "Rita Laudere, Daila Elksne, Zane Bernāne, Dāvis Arājs, Ieva Kalniņa"
+  - label: "Visualisations:"
+    value: "Viesturs Dille"
+map:
+  coordinates: "56.954627, 24.121048"
+  images:
+    - src: "images/2_a-copy-1720517290.jpg"
+      color: "#827064"
+    - src: "images/1_a-copy.jpg"
+      color: "#92816D"
+    - src: "images/jj2.jpg"
+      color: "#616065"
+images:
+  - src: "images/2_a-copy-1720517290.jpg"
+    color: "#827064"
+  - src: "images/1_a-copy.jpg"
+    color: "#92816D"
+  - src: "images/jj2.jpg"
+    color: "#616065"
+  - src: "images/garden-copy.jpg"
+    color: "#756A54"
+  - src: "images/garden2-copy.jpg"
+    color: "#696451"
+  - src: "images/333-copy.jpg"
+    color: "#868A96"
+  - src: "images/ddd-copy.jpg"
+    color: "#6A6472"
+  - src: "images/jj_05.jpg"
+    color: "#7A6759"
+  - src: "images/0e8466b0-3163-461c-953d-558cd76ef3f3.jpeg"
+    color: "#684A3F"
+  - src: "images/mg1.jpg"
+    color: "#85735F"
+  - src: "images/mg2.jpg"
+    color: "#87725D"
+---

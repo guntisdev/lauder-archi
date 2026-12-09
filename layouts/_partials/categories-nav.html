@@ -1,0 +1,8 @@
+<div class="categories-nav">
+    <a href="/projects">All Projects</a>
+    {{- range $name, $_ := site.Taxonomies.categories }}
+      {{- with site.GetPage (printf "/categories/%s" $name) }}
+      <a href="{{ partial "link.html" .RelPermalink }}"> {{ .Title }}</a>
+      {{- end }}
+    {{- end }}
+</div>

@@ -1,0 +1,41 @@
+---
+title: "Two DEMO FLATS JT"
+weight: 72
+categories:
+  - "interior"
+hero: "images/LauderArchitects_DEMOTeika.jpg"
+colors:
+  average: "#89888E"
+  dominant: "#68789A"
+  contrast: "#AF7021"
+fields:
+  - label: "Location:"
+    value: "Latvia, Riga, Jaunā Teika"
+  - label: "Year:"
+    value: "2016"
+  - label: "Project Team:"
+    value: "Rita Laudere, Kārlis Lauders"
+  - label: "Photo:"
+    value: "Māris Ločmelis, Baiba Prindule, Alise Upmale"
+images:
+  - src: "images/LauderArchitects_DEMOTeika_01.jpg"
+    color: "#A58F84"
+  - src: "images/LauderArchitects_DEMOTeika_02.jpg"
+    color: "#9B9597"
+  - src: "images/LauderArchitects_DEMOTeika_03.jpg"
+    color: "#BDA895"
+  - src: "images/LauderArchitects_DEMOTeika_04.jpg"
+    color: "#9F98A0"
+  - src: "images/LauderArchitects_DEMOTeika_05.jpg"
+    color: "#81818B"
+  - src: "images/LauderArchitects_DEMOTeika_06.jpg"
+    color: "#888795"
+  - src: "images/LauderArchitects_DEMOTeika_07.jpg"
+    color: "#827876"
+  - src: "images/LauderArchitects_DEMOTeika_08.jpg"
+    color: "#B7B7B7"
+  - src: "images/LauderArchitects_DEMOTeika_09.jpg"
+    color: "#585C67"
+  - src: "images/LauderArchitects_DEMOTeika_10.jpg"
+    color: "#A5AAA4"
+---

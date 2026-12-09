@@ -1,0 +1,65 @@
+{{ define "main" }}
+{{- $c := .Params.colors | default dict -}}
+<section class="project-cont" style="{{ printf "--colorAverage: %s;" ($c.average | default "#8e8b84") | safeCSS }}">
+
+  <div class="project-header">
+    <h1>{{ .Title }}</h1>
+    <table class="header-table">
+      {{- range .Params.fields }}
+        <tr>
+            <td>{{ .label }}</td>
+            <td>{{ .value }}</td>
+        </tr>
+      {{- end }}
+    </table>
+
+    {{- with .Content }}
+    <div class="project-description">
+      {{ . }}
+    </div>
+    {{- end }}
+
+    {{- with .Params.review }}
+    <div class="project-review">
+      <div class="project-review__text">
+        {{ .text }}
+      </div>
+      <div class="project-review__author">
+				<div class="project-review__author-image">
+					{{- with .image }}{{ with $.Resources.Get . }}
+						<img src="{{ .RelPermalink }}" alt="">
+					{{- end }}{{ end }}
+				</div>
+				<div class="project-review__author-data">
+					<div class="project-review__author-name">{{ .author }}</div>
+					<div class="project-review__author-position">{{ .position }}</div>
+				</div>
+      </div>
+    </div>
+    {{- end }}
+  </div>
+
+  {{- range $i, $im := .Params.images }}
+  {{- with $.Resources.Get $im.src }}
+    {{- $color := $im.color | default "#8e8b84" }}
+    {{- $thumb := .Resize "800x" }}
+    <div class="image-wrapper"
+    data-index="{{ $i }}"
+    data-src="{{ .RelPermalink }}"
+    data-color-average="{{ $color }}"
+    >
+      <div class="image-cont lazycont" style="{{ printf "--colorAverage:%s; padding-top:%.4f%%;" $color (div (mul .Height 100.0) .Width) | safeCSS }}">
+        <img data-src="{{ $thumb.RelPermalink }}" class="lazyload" alt="" >
+      </div>
+    </div>
+  {{- else }}
+    {{- warnf "%s: image %q not found" $.File.Path $im.src }}
+  {{- end }}
+  {{- end }}
+
+</section>
+
+{{ partial "lightbox.html" . }}
+{{ end }}
+
+{{ define "scripts" }}<script src="/js/lightbox.js"></script>{{ end }}
