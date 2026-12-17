@@ -54,15 +54,11 @@ The people who set up the old hosting and Cloudflare account do not respond, so 
 - [ ] **Most urgent:** owner checks in 101domain that auto-renew is on (expires 2027-02-27), with their own email and a valid card
 - [ ] Invite the owner to the Cloudflare account as Super Administrator, so access never depends on one person
 - [ ] Confirm the owner has super admin access to Google Workspace (needed for DKIM)
-- [ ] Owner changes the Statamic admin password that was shared with us
-
-Dropped: server backup and DNS export, which need access we don't have. The scrape is our backup, and the DNS records are copied by hand (Phase 5).
 
 ### Phase 1: Capture
 - [x] ~~Public site mirrored into `../scrape/lauder.archi/lauder.archi/`: 80 pages (home, about, map, projects list, 2 category pages, 75 projects), CSS, JS, icons~~
 - [x] ~~Images: **web versions only** (owner's decision: full-resolution originals are not needed). 1,143 JPEGs in `../scrape/lauder.archi/web/assets/main/`, all converted to sRGB, about 1920px long edge (1440–1600 for very detailed shots), 200–300 KB each (average 272 KB, a few up to 316 KB), 307 MB total. The 12 PNG renders became JPEG (`png-renamed.txt`). Originals deleted.~~
 - [x] ~~34 byte-identical duplicate images exist (CMS re-uploads with a `-<timestamp>` suffix). Dedupe while building the Hugo page bundles.~~
-- [ ] Optional, once access arrives: copy Statamic `content/` (structured fields such as category and year) into `_import/` (gitignored)
 - **Rule for future uploads (CMS):** cap images at about 1920px and about 300 KB, sRGB
 
 ### Phase 2: Rebuild in Hugo
@@ -93,8 +89,8 @@ Dropped: server backup and DNS export, which need access we don't have. The scra
 - [x] ~~Resize uploads to at most 1920px, as WebP at quality 85 (about 190 KB on average, up to about 330 KB in a test with our photos)~~
 - [x] ~~Test with an automated Chrome on a copy of the repo: new project with 10 photos, client review, draft, reordering, then build the site from the result~~
 - [x] ~~Check that saving an existing project changes only what was edited~~
-- [ ] **Review by hand** and compare with the old Statamic panel (see "Try the admin panel" below)
-- [ ] **Decision point:** if photos or reordering feel bad in real use, reconsider the CMS before going further
+- [x] ~~Review by hand and compare with the old Statamic panel (see "Try the admin panel" below)~~
+- [x] ~~Decision point: the panel looks good, continue with Sveltia~~
 
 **4c. Simplify the content so the owner types less**
 - [x] ~~Store `images` as a plain list of files (was `src` + `color`)~~
@@ -110,7 +106,7 @@ Dropped: server backup and DNS export, which need access we don't have. The scra
 
 **4e. Put it online**
 - [ ] Deploy the login Worker (`sveltia-cms-auth`), limited to our own domains, and register it with GitHub
-- [ ] Set its address as `base_url` in `static/admin/config.yml`
+- [ ] Set its address as `base_url` in `static/admin/config.yml`, and hide the access token sign-in (`auth_methods: [oauth]`)
 - [ ] Publish and then delete a test project on the `workers.dev` site
 
 **4f. Hand over to the owner**
