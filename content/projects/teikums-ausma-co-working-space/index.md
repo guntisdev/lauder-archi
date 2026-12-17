@@ -4,10 +4,6 @@ weight: 35
 categories:
   - "interior"
 hero: "images/LauderArchitecs_Teikums.jpg"
-colors:
-  average: "#A69A8A"
-  dominant: "#3B5B72"
-  contrast: "#883607"
 fields:
   - label: "Year:"
     value: "2016 - 2017"
@@ -15,47 +11,35 @@ fields:
     value: "Latvia, Riga, Jaunā Teika"
   - label: "Project Team:"
     value: "Rita Laudere, Kārlis Lauders, Harijs Vucens, Alvis Petrovskis"
-map:
-  coordinates: "56.976991, 24.166280"
-  images:
-    - src: "images/LauderArchitecs_Teikums_01.jpg"
-      color: "#716E69"
-    - src: "images/LauderArchitecs_Teikums_02.jpg"
-      color: "#968D7C"
-    - src: "images/LauderArchitecs_Teikums_03.jpg"
-      color: "#928A7F"
+coordinates: "56.976991, 24.166280"
 images:
-  - src: "images/LauderArchitecs_Teikums_01.jpg"
-    color: "#716E69"
-  - src: "images/LauderArchitecs_Teikums_02.jpg"
-    color: "#968D7C"
-  - src: "images/LauderArchitecs_Teikums_03.jpg"
-    color: "#928A7F"
-  - src: "images/LauderArchitecs_Teikums_04.jpg"
-    color: "#AAA094"
-  - src: "images/LauderArchitecs_Teikums_05.jpg"
-    color: "#8D898A"
-  - src: "images/LauderArchitecs_Teikums_06.jpg"
-    color: "#ADA090"
-  - src: "images/LauderArchitecs_Teikums_07.jpg"
-    color: "#9B9283"
-  - src: "images/LauderArchitecs_Teikums_08.jpg"
-    color: "#7D767D"
-  - src: "images/LauderArchitecs_Teikums_09.jpg"
-    color: "#827E72"
-  - src: "images/LauderArchitecs_Teikums_10.jpg"
-    color: "#7A777E"
-  - src: "images/LauderArchitecs_Teikums_11.jpg"
-    color: "#ABA390"
-  - src: "images/LauderArchitecs_Teikums_12.jpg"
-    color: "#97948F"
-  - src: "images/LauderArchitecs_Teikums_13.jpg"
-    color: "#8A8582"
-  - src: "images/LauderArchitecs_Teikums_14.jpg"
-    color: "#AFABA2"
-  - src: "images/LauderArchitecs_Teikums_15.jpg"
-    color: "#A49C8F"
-  - src: "images/LauderArchitecs_Teikums_16.jpg"
-    color: "#C5C5C3"
+  - "images/LauderArchitecs_Teikums_01.jpg"
+  - "images/LauderArchitecs_Teikums_02.jpg"
+  - "images/LauderArchitecs_Teikums_03.jpg"
+  - "images/LauderArchitecs_Teikums_04.jpg"
+  - "images/LauderArchitecs_Teikums_05.jpg"
+  - "images/LauderArchitecs_Teikums_06.jpg"
+  - "images/LauderArchitecs_Teikums_07.jpg"
+  - "images/LauderArchitecs_Teikums_08.jpg"
+  - "images/LauderArchitecs_Teikums_09.jpg"
+  - "images/LauderArchitecs_Teikums_10.jpg"
+  - "images/LauderArchitecs_Teikums_11.jpg"
+  - "images/LauderArchitecs_Teikums_12.jpg"
+  - "images/LauderArchitecs_Teikums_13.jpg"
+  - "images/LauderArchitecs_Teikums_14.jpg"
+  - "images/LauderArchitecs_Teikums_15.jpg"
+  - "images/LauderArchitecs_Teikums_16.jpg"
+colors:
+  average: "#A69A8A"
+  contrast: "#883607"
+  dominant: "#3B5B72"
+  hero: "images/LauderArchitecs_Teikums.jpg"
 ---
-<p>2017 - Latvian Designers Society annual interior GRAND PRICE</p><p>2017 - Latvian Designers Society 1st place in the subcategory of office interiors</p><p>The task for the Teikums coworking space was to create a modern, attractive, comfy and functional space that suits a variety of people. This objective has been reached by creating various zones, each with different elements from nature and a different mood. Conceptually, the aim of the finish materials was to bring indoors a sense of the outdoors. For this reason, the public coworking space is like the outdoors, and the offices around the perimeter are like the indoors.</p><p>Total area – 600 m2</p>
+
+2017 - Latvian Designers Society annual interior GRAND PRICE
+
+2017 - Latvian Designers Society 1st place in the subcategory of office interiors
+
+The task for the Teikums coworking space was to create a modern, attractive, comfy and functional space that suits a variety of people. This objective has been reached by creating various zones, each with different elements from nature and a different mood. Conceptually, the aim of the finish materials was to bring indoors a sense of the outdoors. For this reason, the public coworking space is like the outdoors, and the offices around the perimeter are like the indoors.
+
+Total area – 600 m2

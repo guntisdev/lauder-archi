@@ -1,17 +1,19 @@
+{{- $s := hugo.Data.settings -}}
+{{- $tel := printf "tel:%s" (replace $s.phone " " "") | safeURL -}}
 <footer>
 	<div>
 		<div class="contact-data" data-regular>
-			<p>Get in touch at <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> or <a href="tel:{{ site.Params.phone }}">{{ site.Params.phoneDisplay }}</a></p>
+			<p>Get in touch at <a href="mailto:{{ $s.email }}">{{ $s.email }}</a> or <a href="{{ $tel }}">{{ $s.phone }}</a></p>
 		</div>
 
 		<div class="contact-data" data-mobile>
 			<p>Get in touch at<br />
-<a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a><br />
-<a href="tel:{{ site.Params.phone }}">{{ site.Params.phoneDisplay }}</a></p>
+<a href="mailto:{{ $s.email }}">{{ $s.email }}</a><br />
+<a href="{{ $tel }}">{{ $s.phone }}</a></p>
 		</div>
 
 		<div class="soc-nav">
-			{{- range site.Params.social }}
+			{{- range $s.social }}
 					<a href="{{ .url }}" target="_blank">
 						<img src="{{ .icon }}" />
 					</a>
@@ -20,6 +22,6 @@
 	</div>
 
 	<div class="cr">
-		<div>© {{ now.Year }} {{ site.Params.company }}. All rights reserved.</div>
+		<div>© {{ now.Year }} {{ $s.company }}. All rights reserved.</div>
 	</div>
 </footer>

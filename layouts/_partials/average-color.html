@@ -1,0 +1,5 @@
+{{- /* Average colour of an image, shown while the photo is loading.
+       Input: image resource. Returns a hex colour such as "#8e8b84". */ -}}
+{{- $color := "#8e8b84" -}}
+{{- with index ((.Resize "1x1 png").Colors) 0 }}{{ $color = .ColorHex }}{{ end -}}
+{{- return $color -}}

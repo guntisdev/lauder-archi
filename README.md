@@ -67,7 +67,7 @@ Dropped: server backup and DNS export, which need access we don't have. The scra
 
 ### Phase 2: Rebuild in Hugo
 - [x] ~~Port the templates to Hugo, keeping the same HTML, CSS and JS (`layouts/`, `static/`)~~
-- [x] ~~Convert the projects to Hugo content (`content/projects/<slug>/index.md` + `images/`), generated from the scrape by `../scrape/lauder.archi/import_to_hugo.py` (one-off: it overwrites `content/projects/`)~~
+- [x] ~~Convert the projects to Hugo content (`content/projects/<slug>/index.md` + `images/`), generated from the scrape by `../scrape/lauder.archi/import_to_hugo.py` (one-off, do not run again: it writes the old format and overwrites `content/projects/`)~~
 - [x] ~~Keep root-level project URLs (`/family-house-km`): permalinks plus `html_handling: drop-trailing-slash` in `wrangler.jsonc`~~
 - [x] ~~Keep the homepage logo animation JS as-is~~
 - [x] ~~Hugo image processing for thumbnails (800px gallery, 1000×500 cards, map popups); the lightbox shows the 1920px web original~~
@@ -87,28 +87,30 @@ Dropped: server backup and DNS export, which need access we don't have. The scra
 - [x] ~~Review the old Statamic forms (read-only) and map them to Sveltia fields~~
 - [x] ~~Confirm in the Sveltia docs: per-project `images/` folders, multi-upload, drag-to-reorder photos, drag-to-reorder projects into `weight`~~
 
-**4b. Local trial** (on a branch, nothing pushed)
-- [ ] Add `static/admin/index.html` and `config.yml`, with a fixed Sveltia version hosted in the repo instead of a CDN
-- [ ] Project form: title, location, slug, category, hero image, data rows (label + value), description, optional client review, coordinates, gallery, draft switch
-- [ ] Resize uploads to at most 1920px, as WebP; tune the quality to land near 300 KB
-- [ ] Add a fake project with about 10 photos using "Work with Local Repository" in Chrome, then check the files and the built page
-- [ ] Check that opening and saving an existing project does not damage its front matter
-- [ ] **Decision point:** if photos or reordering work badly, reconsider the CMS before going further
+**4b. Admin panel** (built and tested locally on 2026-12-17)
+- [x] ~~Add `static/admin/`: `index.html`, `config.yml` and Sveltia 5.7.6 hosted in the repo instead of a CDN~~
+- [x] ~~Project form: title, draft switch, location, category, hero image, data rows (label + value), optional client review, coordinates, gallery, description; the slug is made from the title and can be edited~~
+- [x] ~~Resize uploads to at most 1920px, as WebP at quality 85 (about 190 KB on average, up to about 330 KB in a test with our photos)~~
+- [x] ~~Test with an automated Chrome on a copy of the repo: new project with 10 photos, client review, draft, reordering, then build the site from the result~~
+- [x] ~~Check that saving an existing project changes only what was edited~~
+- [ ] **Review by hand** and compare with the old Statamic panel (see "Try the admin panel" below)
+- [ ] **Decision point:** if photos or reordering feel bad in real use, reconsider the CMS before going further
 
 **4c. Simplify the content so the owner types less**
-- [ ] Store `images` as a plain list of files (now `src` + `color`)
-- [ ] Let Hugo calculate the photo and card colours; compare the result with the current design
-- [ ] Use the first three gallery photos in the map popup instead of a separate `map.images` list
-- [ ] Convert the 74 existing projects with a one-time script, then compare the pages before and after
-- [ ] Choose where new projects appear by default (top of the list)
+- [x] ~~Store `images` as a plain list of files (was `src` + `color`)~~
+- [x] ~~Let Hugo calculate the colours. Calculated card colours differ visibly from the old ones, so existing projects keep their original card colours until their hero image is changed~~
+- [x] ~~Use the first three gallery photos in the map popup instead of a separate `map.images` list~~
+- [x] ~~Convert the 74 existing projects and the About text from HTML to Markdown; the visible text of all 81 built pages is unchanged~~
+- [x] ~~New projects appear at the top of the list (`static/admin/admin.js`)~~
 
 **4d. Other forms**
-- [ ] Home: choose and order the featured projects
-- [ ] About: team members and honours
-- [ ] Site settings: move the editable values (email, phone, social links) from `hugo.toml` to a data file
+- [x] ~~Home: choose and order the featured projects~~
+- [x] ~~About: text, team members, honours and competitions~~
+- [x] ~~Site settings: description, sharing image, company, email, phone and social links, moved from `hugo.toml` to `data/settings.yaml`~~
 
 **4e. Put it online**
 - [ ] Deploy the login Worker (`sveltia-cms-auth`), limited to our own domains, and register it with GitHub
+- [ ] Set its address as `base_url` in `static/admin/config.yml`
 - [ ] Publish and then delete a test project on the `workers.dev` site
 
 **4f. Hand over to the owner**
@@ -149,3 +151,14 @@ This does not have to wait for the CMS (Phase 4). The old server's address is un
 hugo server     # http://localhost:1313
 hugo --minify   # build into ./public
 ```
+
+### Try the admin panel
+Works in Chrome, Edge or Brave (not Safari or Firefox). No login is needed.
+1. Run `hugo server`
+2. Open http://localhost:1313/admin/
+3. Click "Work with Local Repository" and choose this folder (`lauder.archi`)
+
+Changes are saved straight to the files here. Review them with `git diff`; nothing is committed or pushed.
+
+### Updating the CMS
+Sveltia is kept at a fixed version, so it never changes by itself. Once or twice a year, get a newer one with `npm pack @sveltia/cms`, replace `static/admin/sveltia/` with `sveltia-cms.js` and `chunks/` from its `dist` folder (without the `.map` files), update `VERSION`, and try the panel locally. Sveltia still loads its fonts, translations and a few small libraries from public CDNs.

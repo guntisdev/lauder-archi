@@ -1,6 +1,6 @@
 {{ define "main" }}
-{{- $c := .Params.colors | default dict -}}
-<section class="project-cont" style="{{ printf "--colorAverage: %s;" ($c.average | default "#8e8b84") | safeCSS }}">
+{{- $c := partial "card-colors.html" . -}}
+<section class="project-cont" style="{{ printf "--colorAverage: %s;" $c.average | safeCSS }}">
 
   <div class="project-header">
     <h1>{{ .Title }}</h1>
@@ -39,10 +39,10 @@
     {{- end }}
   </div>
 
-  {{- range $i, $im := .Params.images }}
-  {{- with $.Resources.Get $im.src }}
-    {{- $color := $im.color | default "#8e8b84" }}
+  {{- range $i, $src := .Params.images }}
+  {{- with $.Resources.Get $src }}
     {{- $thumb := .Resize "800x" }}
+    {{- $color := partial "average-color.html" $thumb }}
     <div class="image-wrapper"
     data-index="{{ $i }}"
     data-src="{{ .RelPermalink }}"
@@ -53,7 +53,7 @@
       </div>
     </div>
   {{- else }}
-    {{- warnf "%s: image %q not found" $.File.Path $im.src }}
+    {{- warnf "%s: image %q not found" $.File.Path $src }}
   {{- end }}
   {{- end }}
 

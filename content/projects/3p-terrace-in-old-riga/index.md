@@ -4,10 +4,6 @@ weight: 58
 categories:
   - "architecture"
 hero: "images/LauderArchitecs_3P.jpg"
-colors:
-  average: "#6D6D3B"
-  dominant: "#717328"
-  contrast: "#F0CE9E"
 fields:
   - label: "Year:"
     value: "2017"
@@ -19,26 +15,17 @@ fields:
     value: "Uģis Traumanis"
   - label: "Photo:"
     value: "Gvido Kajons"
-map:
-  coordinates: "56.951465, 24.107877"
-  images:
-    - src: "images/LauderArchitecs_3P_01.jpg"
-      color: "#736A5B"
-    - src: "images/LauderArchitecs_3P_02.jpg"
-      color: "#8D806D"
-    - src: "images/LauderArchitecs_3P_03.jpg"
-      color: "#7C7467"
+coordinates: "56.951465, 24.107877"
 images:
-  - src: "images/LauderArchitecs_3P_01.jpg"
-    color: "#736A5B"
-  - src: "images/LauderArchitecs_3P_02.jpg"
-    color: "#8D806D"
-  - src: "images/LauderArchitecs_3P_03.jpg"
-    color: "#7C7467"
-  - src: "images/LauderArchitecs_3P_04.jpg"
-    color: "#C9BB98"
-  - src: "images/LauderArchitecs_3P_05.jpg"
-    color: "#6A665B"
-  - src: "images/LauderArchitecs_3P_06.jpg"
-    color: "#88837F"
+  - "images/LauderArchitecs_3P_01.jpg"
+  - "images/LauderArchitecs_3P_02.jpg"
+  - "images/LauderArchitecs_3P_03.jpg"
+  - "images/LauderArchitecs_3P_04.jpg"
+  - "images/LauderArchitecs_3P_05.jpg"
+  - "images/LauderArchitecs_3P_06.jpg"
+colors:
+  average: "#6D6D3B"
+  contrast: "#F0CE9E"
+  dominant: "#717328"
+  hero: "images/LauderArchitecs_3P.jpg"
 ---

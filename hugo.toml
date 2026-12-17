@@ -13,29 +13,18 @@ disableKinds = ['taxonomy', 'rss']
   categories = '/projects/categories/:slug/'
 
 [markup.goldmark.renderer]
-  unsafe = true   # project descriptions are HTML from the old site
+  hardWraps = true   # a line break in the CMS editor is a line break on the page
+
+[markup.goldmark.extensions.typographer]
+  disable = true   # keep quotes and dashes exactly as typed
 
 [imaging.jpeg]
   quality = 80
 
 [params]
-  email = 'karlis@lauder.archi'
-  phone = '+37126476721'
-  phoneDisplay = '+371 2 6476721'
-  company = 'SIA "Lauder Architects"'
-  ogImage = '/img/lauder.jpg'
+  # Contact details and social links are in data/settings.yaml (edited in the CMS)
   # Google Maps key from the old site; it may be limited to the lauder.archi domain
   googleMapsKey = 'AIzaSyCy1GUw9GFJPUPsrRiBglUIK-RcRw-gHDM'
-
-  [[params.social]]
-    url = 'https://www.facebook.com/lauder.archi/'
-    icon = '/assets/main/icon-fb.svg'
-  [[params.social]]
-    url = 'https://www.instagram.com/lauder.archi/'
-    icon = '/assets/main/icon-ig.svg'
-  [[params.social]]
-    url = 'https://www.linkedin.com/company/lauder-architects'
-    icon = '/assets/main/icon-in.svg'
 
 [menus]
   [[menus.main]]

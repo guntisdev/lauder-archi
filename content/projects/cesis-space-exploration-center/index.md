@@ -5,10 +5,6 @@ weight: 44
 categories:
   - "architecture"
 hero: "images/LauderArchitects_SpaceCESIS.jpg"
-colors:
-  average: "#545351"
-  dominant: "#4A4E59"
-  contrast: "#F1D9CF"
 fields:
   - label: "Competition:"
     value: "2017"
@@ -23,31 +19,29 @@ fields:
     value: "Maija Krizmane, Laura Gleizde, Arvids Leimanis"
   - label: "Acitektura:"
     value: "Ainārs Cikanovičs"
-map:
-  coordinates: "57.301763, 25.236463"
-  images:
-    - src: "images/LauderArchitects_SpaceCESIS_01.jpg"
-      color: "#ACA9A0"
-    - src: "images/LauderArchitects_SpaceCESIS_02.jpg"
-      color: "#A9A6A1"
-    - src: "images/LauderArchitects_SpaceCESIS_03.jpg"
-      color: "#928F7E"
+coordinates: "57.301763, 25.236463"
 images:
-  - src: "images/LauderArchitects_SpaceCESIS_01.jpg"
-    color: "#ACA9A0"
-  - src: "images/LauderArchitects_SpaceCESIS_02.jpg"
-    color: "#A9A6A1"
-  - src: "images/LauderArchitects_SpaceCESIS_03.jpg"
-    color: "#928F7E"
-  - src: "images/LauderArchitects_SpaceCESIS_04.jpg"
-    color: "#68655C"
-  - src: "images/LauderArchitects_SpaceCESIS_05.jpg"
-    color: "#4A4947"
-  - src: "images/LauderArchitects_SpaceCESIS_06.jpg"
-    color: "#747673"
-  - src: "images/LauderArchitects_SpaceCESIS_07.jpg"
-    color: "#AAAFA9"
-  - src: "images/LauderArchitects_SpaceCESIS_08_1-stavs.jpg"
-    color: "#F0F0F0"
+  - "images/LauderArchitects_SpaceCESIS_01.jpg"
+  - "images/LauderArchitects_SpaceCESIS_02.jpg"
+  - "images/LauderArchitects_SpaceCESIS_03.jpg"
+  - "images/LauderArchitects_SpaceCESIS_04.jpg"
+  - "images/LauderArchitects_SpaceCESIS_05.jpg"
+  - "images/LauderArchitects_SpaceCESIS_06.jpg"
+  - "images/LauderArchitects_SpaceCESIS_07.jpg"
+  - "images/LauderArchitects_SpaceCESIS_08_1-stavs.jpg"
+colors:
+  average: "#545351"
+  contrast: "#F1D9CF"
+  dominant: "#4A4E59"
+  hero: "images/LauderArchitects_SpaceCESIS.jpg"
 ---
-<p>1st prize in competition of Cēsis Space Exploration Center<br><br>The concept of the Space Cognitive Center is based on three equally important basic principles:<br><br>- To create a building that corresponds to the function and location, which together with the well-maintained surrounding area would create a new anchorage for attracting people and investment.</p><p>- To create functional internal spatial structure and semantically accurate architectural character at the same time being in accordance with passive building standards.</p><p>- Logically adjust the surrounding infrastructure flows and create a landscape architecture that matches the image of the center.</p>
+
+1st prize in competition of Cēsis Space Exploration Center
+
+The concept of the Space Cognitive Center is based on three equally important basic principles:
+
+\- To create a building that corresponds to the function and location, which together with the well-maintained surrounding area would create a new anchorage for attracting people and investment.
+
+\- To create functional internal spatial structure and semantically accurate architectural character at the same time being in accordance with passive building standards.
+
+\- Logically adjust the surrounding infrastructure flows and create a landscape architecture that matches the image of the center.

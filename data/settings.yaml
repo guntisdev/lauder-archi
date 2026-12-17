@@ -1,0 +1,12 @@
+description: "Lauder Architects"
+share_image: "/img/lauder.jpg"
+company: "SIA \"Lauder Architects\""
+email: "karlis@lauder.archi"
+phone: "+371 2 6476721"
+social:
+  - icon: "/assets/main/icon-fb.svg"
+    url: "https://www.facebook.com/lauder.archi/"
+  - icon: "/assets/main/icon-ig.svg"
+    url: "https://www.instagram.com/lauder.archi/"
+  - icon: "/assets/main/icon-in.svg"
+    url: "https://www.linkedin.com/company/lauder-architects"

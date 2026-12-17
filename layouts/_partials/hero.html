@@ -1,0 +1,6 @@
+{{- /* Main image of a project: the hero, or the first gallery photo if there is none. */ -}}
+{{- $p := . -}}
+{{- $hero := "" -}}
+{{- with $p.Params.hero }}{{ $hero = $p.Resources.Get . }}{{ end -}}
+{{- if not $hero }}{{ with $p.Params.images }}{{ $hero = $p.Resources.Get (index . 0) }}{{ end }}{{ end -}}
+{{- return $hero -}}

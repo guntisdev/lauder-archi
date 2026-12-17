@@ -1,0 +1,25 @@
+{{- /* Card colours of a project. Input: project page. Returns average / dominant / contrast.
+       Projects imported from the old site keep their original colours for as long as they
+       keep the same hero image. Otherwise the colours are calculated from the hero. */ -}}
+{{- $p := . -}}
+{{- $c := dict "average" "#8e8b84" "dominant" "#8e8b84" "contrast" "#f7f4ec" -}}
+{{- $stored := $p.Params.colors | default dict -}}
+{{- if and $stored.average (eq $stored.hero $p.Params.hero) -}}
+  {{- $c = merge $c (dict "average" $stored.average "dominant" $stored.dominant "contrast" $stored.contrast) -}}
+{{- else -}}
+  {{- with partialCached "hero.html" $p $p.RelPermalink -}}
+    {{- $palette := (.Resize "400x").Colors -}}
+    {{- with index $palette 0 -}}
+      {{- $dominant := . -}}
+      {{- $contrast := . -}}
+      {{- $best := 0.0 -}}
+      {{- range $palette -}}
+        {{- $diff := math.Abs (sub .Luminance $dominant.Luminance) -}}
+        {{- if gt $diff $best }}{{ $best = $diff }}{{ $contrast = . }}{{ end -}}
+      {{- end -}}
+      {{- $c = merge $c (dict "dominant" $dominant.ColorHex "contrast" $contrast.ColorHex) -}}
+    {{- end -}}
+    {{- $c = merge $c (dict "average" (partial "average-color.html" .)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $c -}}

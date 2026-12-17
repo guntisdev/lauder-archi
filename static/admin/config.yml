@@ -1,0 +1,234 @@
+# Sveltia CMS configuration: https://sveltiacms.app/docs
+# This file is public. Never put passwords or keys in it.
+
+backend:
+  name: github
+  repo: guntisdev/lauder-archi
+  branch: main
+  # TODO (README, Phase 4e): address of the login Worker
+  # base_url: https://<login-worker>.workers.dev
+
+app_title: Lauder Architects
+site_url: https://lauder.archi
+logo:
+  src: /img/icons/favicon.png
+
+# Only used where a form does not set its own folder
+media_folder: /static/img
+public_folder: /img
+
+# Photos are shrunk in the browser before upload
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 1920
+        height: 1920
+
+# "Ģertrūdes iela 59" becomes "gertrudes-iela-59"
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# Same style as the existing files, so saving changes only what was edited
+output:
+  omit_empty_optional_fields: true
+  yaml:
+    quote: double
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    icon: apartment
+    description: New projects appear first. Use the Reorder button to change the order on the website.
+    folder: /content/projects
+    path: '{{slug}}/index'
+    media_folder: images
+    public_folder: images
+    preview_path: '/{{slug}}'
+    summary: "{{title}}{{draft | ternary(' (draft)', '')}}"
+    thumbnail: hero
+    reorder:
+      key: weight
+    view_filters:
+      - { label: Architecture, field: categories, pattern: architecture }
+      - { label: Interior, field: categories, pattern: interior }
+      - { label: Drafts, field: draft, pattern: true }
+    # Keep this order: it is the order of the fields in the files
+    fields:
+      - name: title
+        label: Title
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: false
+        required: false
+        hint: Switch on to save without showing the project on the website.
+      - name: location
+        label: Location
+        required: false
+        hint: Short text under the title in the project list, e.g. Riga, Latvia
+      # Position in the list, set by the Reorder button (and by admin.js for new projects)
+      - name: weight
+        widget: hidden
+      - name: categories
+        label: Category
+        widget: select
+        multiple: true
+        required: false
+        options:
+          - { label: Architecture, value: architecture }
+          - { label: Interior, value: interior }
+      - name: hero
+        label: Hero image
+        widget: image
+        choose_url: false
+        hint: Main photo, used in the project list and on the map. It is cropped to a wide 2:1 shape.
+      - name: fields
+        label: Project data
+        label_singular: Row
+        widget: list
+        required: false
+        summary: '{{label}} {{value}}'
+        collapsed: true
+        hint: Table next to the photos. Drag rows to reorder and remove the ones you don't need. A row without text is shown as a heading.
+        default:
+          - { label: 'Year:', value: '' }
+          - { label: 'Location:', value: '' }
+          - { label: 'Area:', value: '' }
+          - { label: 'Project Team:', value: '' }
+          - { label: 'Photo:', value: '' }
+        fields:
+          - { name: label, label: Name }
+          - { name: value, label: Text, required: false }
+      - name: review
+        label: Client review
+        widget: object
+        required: false
+        fields:
+          - { name: text, label: Review, widget: text }
+          - { name: author, label: Author }
+          - { name: position, label: Author's position, required: false }
+          - { name: image, label: Author's photo, widget: image, required: false, choose_url: false }
+      - name: coordinates
+        label: Map coordinates
+        required: false
+        pattern: ['^\s*-?\d{1,2}(\.\d+)?\s*,\s*-?\d{1,3}(\.\d+)?\s*$', 'Use the format 56.962033, 24.122884']
+        hint: 'In Google Maps, right-click the place and click the numbers to copy them. Leave empty to keep the project off the map.'
+      - name: images
+        label: Gallery
+        widget: image
+        multiple: true
+        required: false
+        choose_url: false
+        hint: Select or drop several photos at once, then drag to reorder. The first three are also shown on the map.
+      - name: body
+        label: Description
+        widget: richtext
+        required: false
+        modes: [rich_text]
+        buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list]
+        editor_components: []
+
+singletons:
+  - name: home
+    label: Home page
+    icon: home
+    file: /content/_index.md
+    preview_path: /
+    fields:
+      - { name: title, label: Title, widget: hidden }
+      - name: featured
+        label: Projects on the home page
+        label_singular: Project
+        widget: list
+        hint: Drag to reorder.
+        field:
+          name: project
+          label: Project
+          widget: relation
+          collection: projects
+          value_field: '{{slug}}'
+          display_fields: [title]
+          search_fields: [title]
+
+  - name: about
+    label: About page
+    icon: groups
+    file: /content/about.md
+    preview_path: /about
+    fields:
+      - { name: title, label: Title, widget: hidden }
+      - { name: layout, widget: hidden }
+      - name: team
+        label: Team
+        label_singular: Team member
+        widget: list
+        summary: '{{name}} – {{role}}'
+        collapsed: true
+        fields:
+          - { name: name, label: Name }
+          - { name: role, label: Position, required: false }
+          - { name: email, label: Email, required: false }
+          - { name: phone, label: Phone, required: false }
+      - name: honours
+        label: Honours
+        label_singular: Year
+        widget: list
+        summary: '{{year}}'
+        collapsed: true
+        add_to_top: true
+        fields: &awards
+          - { name: year, label: Year }
+          - name: items
+            label: Awards
+            label_singular: Award
+            widget: list
+            field: { name: item, label: Award }
+      - name: competitions
+        label: Competitions
+        label_singular: Year
+        widget: list
+        summary: '{{year}}'
+        collapsed: true
+        add_to_top: true
+        fields: *awards
+      - name: body
+        label: Text
+        widget: richtext
+        modes: [rich_text]
+        buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list]
+        editor_components: []
+
+  - name: settings
+    label: Site settings
+    icon: settings
+    file: /data/settings.yaml
+    fields:
+      - { name: description, label: Site description, widget: text, hint: Shown in search results and when the website is shared. }
+      - name: share_image
+        label: Site image
+        widget: image
+        choose_url: false
+        hint: Shown when the website is shared in social media and messaging apps.
+      - { name: company, label: Company name, hint: Shown in the footer. }
+      - { name: email, label: Email }
+      - { name: phone, label: Phone, hint: 'With the country code, e.g. +371 2 6476721' }
+      - name: social
+        label: Social links
+        label_singular: Link
+        widget: list
+        summary: '{{url}}'
+        fields:
+          - name: icon
+            label: Network
+            widget: select
+            options:
+              - { label: Facebook, value: /assets/main/icon-fb.svg }
+              - { label: Instagram, value: /assets/main/icon-ig.svg }
+              - { label: LinkedIn, value: /assets/main/icon-in.svg }
+          - { name: url, label: Address }

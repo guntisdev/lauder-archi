@@ -4,10 +4,6 @@ weight: 71
 categories:
   - "interior"
 hero: "images/LauderArchitects_NAIIVE.jpg"
-colors:
-  average: "#78634E"
-  dominant: "#5A4C3F"
-  contrast: "#F3D95E"
 fields:
   - label: "Location:"
     value: "Latvia, Old Riga, Mārstaļu Street"
@@ -18,14 +14,14 @@ fields:
   - label: "Photo:"
     value: "Imants Jankovskis"
 images:
-  - src: "images/LauderArchitects_NAIIVE_01.jpg"
-    color: "#6F5F52"
-  - src: "images/LauderArchitects_NAIIVE_02.jpg"
-    color: "#554432"
-  - src: "images/LauderArchitects_NAIIVE_03.jpg"
-    color: "#5C5248"
-  - src: "images/LauderArchitects_NAIIVE_04.jpg"
-    color: "#584C40"
-  - src: "images/LauderArchitects_NAIIVE_05.jpg"
-    color: "#454142"
+  - "images/LauderArchitects_NAIIVE_01.jpg"
+  - "images/LauderArchitects_NAIIVE_02.jpg"
+  - "images/LauderArchitects_NAIIVE_03.jpg"
+  - "images/LauderArchitects_NAIIVE_04.jpg"
+  - "images/LauderArchitects_NAIIVE_05.jpg"
+colors:
+  average: "#78634E"
+  contrast: "#F3D95E"
+  dominant: "#5A4C3F"
+  hero: "images/LauderArchitects_NAIIVE.jpg"
 ---

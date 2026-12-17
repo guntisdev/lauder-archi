@@ -9,32 +9,33 @@
 
 {{ define "scripts" }}
 {{- $markers := slice }}
-{{- range (where (site.GetPage "/projects").Pages "Params.map.coordinates" "!=" nil).ByWeight }}
+{{- range (site.GetPage "/projects").Pages.ByWeight }}
+  {{- if not .Params.coordinates }}{{ continue }}{{ end }}
   {{- $p := . }}
-  {{- $c := .Params.colors | default dict }}
+  {{- $c := partial "card-colors.html" . }}
   {{- $markerImage := "" }}{{ $image := "" }}
-  {{- with .Params.hero }}{{ with $p.Resources.Get . }}
+  {{- with partial "hero.html" . }}
     {{- $markerImage = (.Fill "40x40 Center q50").RelPermalink }}
     {{- $image = (.Fill "400x250 Center").RelPermalink }}
-  {{- end }}{{ end }}
+  {{- end }}
   {{- $imgs := slice }}
-  {{- range .Params.map.images }}
-    {{- $col := .color }}
-    {{- with $p.Resources.Get .src }}
-      {{- $imgs = $imgs | append (dict "url" (.Fill "400x250 Center").RelPermalink "colorAverage" $col) }}
+  {{- range first 3 (.Params.images | default slice) }}
+    {{- with $p.Resources.Get . }}
+      {{- $popup := .Fill "400x250 Center" }}
+      {{- $imgs = $imgs | append (dict "url" $popup.RelPermalink "colorAverage" (partial "average-color.html" $popup)) }}
     {{- end }}
   {{- end }}
   {{- $markers = $markers | append (dict
       "title" (.Params.card_title | default .Title)
-      "coordinates" .Params.map.coordinates
+      "coordinates" .Params.coordinates
       "location" (.Params.location | default "")
       "url" (partial "link.html" .RelPermalink)
       "markerImage" $markerImage
       "image" $image
       "images" $imgs
-      "colorAverage" ($c.average | default "")
-      "colorDominant" ($c.dominant | default "")
-      "colorContrast" ($c.contrast | default "")
+      "colorAverage" $c.average
+      "colorDominant" $c.dominant
+      "colorContrast" $c.contrast
       "collisionBehavior" "REQUIRED") }}
 {{- end }}
 <script src="https://unpkg.com/@googlemaps/markerclusterer/dist/index.min.js"></script>
