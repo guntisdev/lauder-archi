@@ -73,7 +73,7 @@ The people who set up the old hosting and Cloudflare account do not respond, so 
 ### Phase 3: GitHub + Cloudflare Workers
 - [x] ~~Create the GitHub repo and push~~
 - [x] ~~Create the Cloudflare Worker with Git builds (build `hugo --gc --minify`, deploy `npx wrangler deploy`)~~
-- [ ] Check that `HUGO_VERSION` is pinned in the Worker's build settings
+- [x] ~~Pin `HUGO_VERSION` = `0.168.0` in the Worker's build variables (the default 0.147 fails on `hugo.Data`)~~
 - [ ] Review the site at `lauder-archi.<account>.workers.dev`
 
 ### Phase 4: CMS (Sveltia)
@@ -105,8 +105,8 @@ The people who set up the old hosting and Cloudflare account do not respond, so 
 - [x] ~~Site settings: description, sharing image, company, email, phone and social links, moved from `hugo.toml` to `data/settings.yaml`~~
 
 **4e. Put it online**
-- [ ] Deploy the login Worker (`sveltia-cms-auth`), limited to our own domains, and register it with GitHub
-- [ ] Set its address as `base_url` in `static/admin/config.yml`, and hide the access token sign-in (`auth_methods: [oauth]`)
+- [x] ~~Deploy the login Worker (`sveltia-cms-auth.guntisdev.workers.dev`), limited to our own domains, and register it with GitHub as a GitHub App that can only access this repo~~
+- [x] ~~Set its address as `base_url` in `static/admin/config.yml`, and hide the access token sign-in (`auth_methods: [oauth]`)~~
 - [ ] Publish and then delete a test project on the `workers.dev` site
 
 **4f. Hand over to the owner**

@@ -5,8 +5,10 @@ backend:
   name: github
   repo: guntisdev/lauder-archi
   branch: main
-  # TODO (README, Phase 4e): address of the login Worker
-  # base_url: https://<login-worker>.workers.dev
+  # Login Worker (sveltia-cms-auth) with a GitHub App, limited to lauder-archi
+  base_url: https://sveltia-cms-auth.guntisdev.workers.dev
+  # Show only "Sign in with GitHub", not the access token option
+  auth_methods: [oauth]
 
 app_title: Lauder Architects
 site_url: https://lauder.archi
