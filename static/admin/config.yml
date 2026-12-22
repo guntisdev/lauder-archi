@@ -29,6 +29,9 @@ media_libraries:
         quality: 85
         width: 1920
         height: 1920
+  # No free stock photo search (Picsum etc.): it saves a web link instead of
+  # uploading a file, and the site only shows photos stored next to the project
+  stock_assets: false
 
 # "Ģertrūdes iela 59" becomes "gertrudes-iela-59"
 slug:
