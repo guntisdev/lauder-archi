@@ -51,7 +51,7 @@ The people who set up the old hosting and Cloudflare account do not respond, so 
 - [x] ~~Get access to the Statamic admin panel~~
 - [x] ~~Set up our own Cloudflare account~~
 - [x] ~~Confirm the owner can log in to the registrar (101domain)~~
-- [ ] **Most urgent:** owner checks in 101domain that auto-renew is on (expires 2027-02-27), with their own email and a valid card
+- [ ] **Most urgent:** owner checks in 101domain that auto-renew is on (expires 2027-02-27), with their own email and a valid card...
 - [ ] Invite the owner to the Cloudflare account as Super Administrator, so access never depends on one person
 - [ ] Confirm the owner has super admin access to Google Workspace (needed for DKIM)
 
